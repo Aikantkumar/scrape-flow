@@ -32,10 +32,10 @@ const routes = [
 ]
 
 const DesktopSidebar = () => {
-    const pathname = usePathname();
+    const pathname = usePathname(); //What: usePathname is a Next.js client hook from next/navigation that gives you the current URL path (e.g., /dashboard/settings). Why: In a sidebar, you usually want to highlight the current active menu item so the user knows where they are. You need the current path for that.
     const activeRoute =
         routes.find(
-            (route) => route.href.length > 0 && pathname.includes(route.href)
+            (route) => route.href.length > 0 && pathname.includes(route.href) //find(...) looks for the first route whose href exists in the current URL path.
         ) || routes[0]; //home page
 
     return (

@@ -15,7 +15,7 @@ function page() {
           <p className="text-muted-foreground">Manage your workflows</p>
         </div>
 
-        <CreateWorkflowDialog/>
+        <CreateWorkflowDialog />
       </div>
 
       <div className="h-full py-6">
@@ -61,11 +61,20 @@ async function UserWorkflows() {
           </p>
         </div>
 
-        <CreateWorkflowDialog triggerText='Create your first workflow'/>
+        <CreateWorkflowDialog triggerText='Create your first workflow' />
       </div>
     );
   }
-  return <div></div>
+
+  
+  return (
+    <div className="grid grid-cols-1 gap-4">
+      {workflows.map((workflow) => (
+        <WorkflowCard key={workflow.id} workflow={workflow} />
+      ))}
+    </div>
+  );
+
 }
 
 export default page

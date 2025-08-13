@@ -4,6 +4,7 @@ import React from "react";
 import BreadcrumbHeader from "../../components/BreadcrumbHeader"
 import { ModeToggle } from "@/components/ThemeModeToggle";
 import { SignedIn, UserButton } from "@clerk/nextjs";
+
 function layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-screen">
@@ -21,7 +22,6 @@ function layout({ children }: { children: React.ReactNode }) {
           <Separator />
         <div className="overflow-auto">
           <div className="flex-1 container py-4 text-accent-foreground">
-
             {children}
           </div>
         </div>
